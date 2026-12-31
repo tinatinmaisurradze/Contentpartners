@@ -1,0 +1,31 @@
+/* Headlines: BPG Le Studio (Georgian) with Mona Sans Expanded (Latin). Text: Noto Sans Georgian with Mona Sans. */
+@font-face{font-family:Studio;src:url(/fonts/mona-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Studio;src:url(/fonts/studio-georgian.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+10A0-10FF}
+@font-face{font-family:Mona;src:url(/fonts/mona-latin.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Mona;src:url(/fonts/noto-georgian.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+20BE}
+:root{--night:#1E0812;--cocoa:#3B0B20;--butter:#F8EEDF;--white:#FFFDF7;--sky:#C6D8EA;--sage:#EDBBC6;--ochre:#C8405A;--brick:#A3223F;--mute:#7A5563;--hair:#E6D5CC;
+--ink:var(--cocoa);--paper:var(--butter);--ox:var(--cocoa);--red:var(--brick);--choc:var(--cocoa);--orange:var(--ochre);--lemon:#BFD6EC;--pink:var(--sage);--deep:var(--night);--blush:#F8EEDF;
+--serif:Studio,"Noto Sans Georgian",system-ui,sans-serif;--sans:Mona,"Noto Sans Georgian",system-ui,sans-serif;--gut:clamp(20px,4.6vw,84px);--out:cubic-bezier(.2,.8,.2,1);--spring:var(--out);--display:var(--serif);--text:var(--sans)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul,ol,dl,dd,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:430;font-stretch:125%;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+:lang(ka) :is(h1,h2,h3){line-height:1.14;letter-spacing:0;font-weight:400}
+img,video{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:8px 24px;border-radius:12px;background:var(--cocoa);color:var(--butter);font-weight:560;font-size:16px;text-decoration:none;text-align:center;line-height:1.25;transition:background .2s,color .2s,scale .15s}
+.btn:hover{background:#5A1530}.btn:active{scale:.98}.btn.line{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.line:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.btn[disabled]{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+dialog{border:0;padding:0;color:var(--cocoa);max-width:none;max-height:none}dialog::backdrop{background:rgba(30,8,18,.6)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 30px;opacity:0;pointer-events:none;background:var(--night);color:var(--butter);padding:13px 22px;border-radius:12px;font-weight:500;font-size:15px;transition:.25s;z-index:99;width:max-content;max-width:88vw;text-align:center}#toast.on{opacity:1;translate:-50% 0}
+.boot{height:100svh;display:grid;place-items:center;font:400 28px/1.1 var(--serif);font-stretch:125%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}
+.btn.line{background:none}
+::selection{background:#EDBBC6;color:#3B0B20}
+.lost{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:var(--sky)}.lost h1{font-size:clamp(28px,5vw,60px)}
+/* the scenes are made for an upright phone */
+.turn{display:none}@media(orientation:landscape) and (max-height:480px) and (pointer:coarse){.turn{display:grid;position:fixed;inset:0;z-index:50;place-content:center;justify-items:center;gap:14px;background:var(--sky);font:430 26px/1.2 var(--serif);text-align:center;padding:20px}.turn i{width:34px;height:58px;border:2.5px solid;border-radius:8px;animation:tilt 2.4s ease-in-out infinite}}@keyframes tilt{0%,20%{rotate:90deg}55%,100%{rotate:0deg}}

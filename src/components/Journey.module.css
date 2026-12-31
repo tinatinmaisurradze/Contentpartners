@@ -1,0 +1,98 @@
+.trip { position: relative; background: var(--sky); }
+.pin { position: sticky; top: 0; height: 100svh; min-height: 500px; overflow: clip; z-index: 0; }
+.run { height: calc(var(--u) * 48svh + 35svh); margin-top: -100svh; }
+.frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+/* the closed case stays on the page for a moment before the work begins */
+.hold { height: 40svh; }
+.fill, .full { position: absolute; inset: 0; width: 100%; height: 100%; }
+.piece { position: absolute; max-width: none; }
+.fly { will-change: transform, opacity; }
+.prop, .shade, .body { position: absolute; inset: 0; }
+.shade, .body { transform-origin: var(--at); }
+.come .body { animation: fall 0.78s 0.12s both; }
+.come .shade { animation: gather 0.78s 0.12s both; }
+.come:not([data-go]) > * { animation-play-state: paused; }
+.leave .body { animation: lift 0.26s cubic-bezier(0.5, 0, 0.9, 0.5) both; }
+.leave .shade { animation: part 0.2s ease-out both; }
+/* it falls, gives in a little, hops once and stands still */
+@keyframes fall { 0% { transform: translate3d(0, -34%, 0) rotate(-5deg); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.55); } 16% { opacity: 1; } 52% { transform: none; animation-timing-function: ease-out; } 60% { transform: scale(1.035, 0.955); animation-timing-function: ease-in-out; } 74% { transform: translate3d(0, -1.3%, 0) scale(0.99, 1.012); animation-timing-function: ease-in; } 88% { transform: scale(1.008, 0.992); animation-timing-function: ease-out; } 100% { transform: none; opacity: 1; } }
+@keyframes gather { 0% { opacity: 0; transform: scale(1.35); animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.55); } 52% { opacity: 1; transform: none; } 74% { opacity: 0.85; } 100% { opacity: 1; transform: none; } }
+@keyframes lift { to { transform: translate3d(0, -20%, 0) rotate(4deg); opacity: 0; } }
+@keyframes part { to { opacity: 0; transform: scale(1.2); } }
+
+/* the stage of the opening */
+.set { position: absolute; inset: 0; background: var(--was); overflow: hidden; }
+.set i { position: absolute; inset: 0 -6% 0 -6%; }
+.sheet { clip-path: polygon(5% 0, 100% 0, 100% 100%, 3.4% 100%, 4.4% 88%, 3% 79%, 4.8% 66%, 3.6% 52%, 5% 41%, 3.2% 27%, 4.6% 13%); animation: sheet 0.72s cubic-bezier(0.62, 0.02, 0.16, 1) both; }
+@keyframes sheet { from { transform: translate3d(108%, 0, 0); } }
+.sun { position: absolute; left: 53.5%; top: 52%; width: min(92svh, 56vw); translate: -50% -50%; transition: color 0.5s 0.2s; animation: turn 60s steps(120) infinite; }
+@keyframes turn { to { rotate: 360deg; } }
+.thing { position: absolute; right: 1vw; top: 74px; width: min(31vw, 62svh); height: min(38.75vw, 77.5svh); will-change: transform; pointer-events: none; }
+.thing img { width: 100%; height: 100%; object-fit: contain; animation: land 0.8s 0.16s both; }
+@keyframes land { 0% { transform: translate3d(0, -34%, 0) rotate(9deg) scale(0.8); opacity: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.5); } 45% { transform: scale(1.04, 0.95) translate3d(0, 2%, 0); opacity: 1; animation-timing-function: ease-out; } 70% { transform: scale(0.985, 1.02); } 100% { transform: none; } }
+.tap { position: absolute; inset: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.photo { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; pointer-events: none; }
+.photo img { position: absolute; max-width: none; }
+.print { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--photo, 0); }
+.photo::after { content: ""; position: absolute; inset: 0; border: var(--b, 0px) solid #fffdf7; opacity: var(--photo, 0); }
+.photo span { position: absolute; inset: 0; transform-origin: 50% 100%; opacity: var(--cut, 1); }
+.cut { animation: stand 0.9s var(--out) both; }
+.photo + .photo .cut { animation-delay: 0.12s; }
+@keyframes stand { from { opacity: 0; translate: 0 12%; } }
+/* paper letters: the cream edge keeps the name readable on every colour and over every photo */
+.mark { position: absolute; left: var(--gut); right: var(--gut); bottom: clamp(14px, 2.8svh, 36px); margin: 0; display: flex; gap: 0.24em; white-space: nowrap; pointer-events: none; will-change: transform; color: #5a1530; -webkit-text-stroke: 0.105em #fcf7eb; paint-order: stroke fill; font: 520 100px/0.98 var(--display); font-stretch: 125%; letter-spacing: -0.03em; }
+.mark span { display: block; }
+.mark b { display: block; font-weight: inherit; animation: rise 0.95s 0.15s var(--out) both; }
+.mark span + span b { animation-delay: 0.25s; }
+@keyframes rise { from { opacity: 0; translate: 0 0.35em; } }
+.say { position: absolute; left: var(--gut); top: 96px; color: var(--ink); transition: color 0.3s 0.25s; pointer-events: none; }
+.say p { font-size: clamp(19px, 1.75vw, 30px); line-height: 1.3; font-weight: 500; }
+.word { display: flex; align-items: center; gap: 0.28em; margin-top: 2px; pointer-events: auto; text-align: left; white-space: nowrap; font: 430 clamp(38px, 4.5vw, 84px)/1.2 var(--display); font-stretch: 125%; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 4px; }
+.word span { display: block; animation: flip 0.55s 0.2s var(--out) both; }
+@keyframes flip { from { opacity: 0; transform: translate3d(0, 0.55em, 0) rotate(4deg); } }
+.word svg { width: 0.42em; height: 0.42em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; transition: rotate 0.5s var(--out); }
+.word:hover svg { rotate: 180deg; }
+.say .cue { margin-top: 18px; font-size: clamp(15.5px, 1.2vw, 19px); font-weight: 450; max-width: 13em; animation: breathe 3.4s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: 0.85; } 50% { opacity: 0.55; } }
+
+.words { position: absolute; left: var(--gut); top: calc(50% + 24px); translate: 0 calc(-50% + 16px); width: min(35vw, 560px); display: grid; gap: 18px; justify-items: start; opacity: 0; visibility: hidden; transition: opacity 0.35s, translate 0.5s var(--out), visibility 0s 0.35s; }
+.words:global(.vis) { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity 0.5s 0.1s, translate 0.7s 0.1s var(--out), visibility 0s; }
+.words h1 { font-size: clamp(38px, 4.7vw, 84px); }
+.words h2 { font-size: clamp(30px, 3.4vw, 58px); }
+:lang(ka) .words h1 { font-size: clamp(31px, 3.6vw, 66px); }
+:lang(ka) .words h2 { font-size: clamp(26px, 2.75vw, 48px); }
+.words > p { font-size: clamp(16px, 1.35vw, 21px); max-width: 25em; }
+
+.list ol { display: grid; width: 100%; list-style: none; padding: 0; margin: 0; }
+.list li { border-top: 1px solid rgb(59 11 32 / 0.2); }
+.list li:last-child { border-bottom: 1px solid rgb(59 11 32 / 0.2); }
+.list button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 46px; text-align: left; }
+.list b { font-weight: 500; font-size: clamp(16px, 1.3vw, 20px); opacity: 0.62; transition: opacity 0.3s; }
+.list i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--cocoa); opacity: 0.5; display: grid; place-items: center; flex: none; transition: 0.3s; }
+.list :global(.in) i { background: var(--cocoa); opacity: 1; }
+.list :global(.in) i::after { content: ""; width: 8px; height: 4px; border: solid var(--butter); border-width: 0 0 1.8px 1.8px; rotate: -45deg; translate: 0 -1px; }
+.list :global(.in) b, .list :global(.now) b { opacity: 1; }
+.list :global(.now) b { font-weight: 650; }
+.list p { padding-left: 34px; font-size: 15.5px; display: grid; grid-template-rows: 0fr; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s var(--out), opacity 0.3s; }
+.list :global(.now) p { max-height: 54px; opacity: 1; padding-bottom: 10px; }
+
+@media (max-width: 899px) {
+  .run { height: calc(var(--u) * 42svh + 35svh); }
+  .words { top: 76px; translate: 0 14px; width: auto; right: 20px; gap: 12px; }
+  .words:global(.vis) { translate: 0 0; }
+  .list { left: 0; right: 0; top: 0; padding: 74px 20px 46px; gap: 10px; background: linear-gradient(var(--sky) 76%, transparent); }
+  .list h2, :lang(ka) .list h2 { font: 560 16px/1.3 var(--text); letter-spacing: 0; color: #3f4a54; }
+  .list ol { display: block; position: relative; height: 84px; }
+  .list li { position: absolute; inset: 0; border: 0 !important; opacity: 0; visibility: hidden; transition: opacity 0.25s; }
+  .list li:global(.now) { opacity: 1; visibility: visible; }
+  .list b { font-size: 21px; }
+  .hold { height: 0; }
+  .mark { display: block; bottom: 12px; line-height: 0.93; }
+  .mark span { width: max-content; }
+  .sun { left: 58%; top: calc(30svh + 58vw); width: 116vw; }
+  .thing { right: -9vw; top: 13svh; width: 62vw; height: 77.5vw; }
+  .say { left: 20px; top: 78px; }
+  .say p { font-size: 19px; } .word { font-size: clamp(34px, 11vw, 46px); }
+  .say .cue { margin-top: 12px; font-size: 15px; max-width: 10.5em; }
+  .words h1 { font-size: clamp(27px, 5svh, 38px); } :lang(ka) .words h1 { font-size: clamp(24px, 4.2svh, 32px); }
+}
